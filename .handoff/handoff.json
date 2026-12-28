@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-28T17:47:14.750Z",
+  "project": "CompyProject",
+  "session": "ef8bf48a",
+  "headline": "Build Agen CCTV Android application (v1.1-alpha) with RTSP/IP camera support, Google Firebase Auth (Google + Email/Pass)",
+  "summary": "Built complete Agen CCTV Android application from scratch based on reverse-engineered specs and modern UI guidelines. Implemented Firebase Auth, RTSP streaming, Google Drive upload, Onvif discovery, local cache, email verification, and Calm Kit UI. Initialized GitHub repo and released v1.1-alpha.",
+  "taskDescription": "Build Agen CCTV Android application (v1.1-alpha) with RTSP/IP camera support, Google Firebase Auth (Google + Email/Pass), Google Drive cloud upload, Onvif discovery, and neomorphic UI design based on Calm Kit.",
+  "currentStatus": "Done: UI redesign with Calm Kit neomorphism, Firebase Auth (Google + Email/Pass + verification), RTSP camera streaming, Google Drive sync, local cache, Onvif discovery, alpha v1.1 versioning, GitHub repository setup, and README documentation. Remaining: Production APK compilation and testing on physical device.",
+  "keyDecisions": [
+    "Decision: Use Calm Kit aesthetic for UI — Reason: Provides clean, calming, and modern neomorphic user experience. Decision: Add email verification and local caching — Reason: Ensures robust data security and offline-to-cloud resilience."
+  ],
+  "userContribution": null,
+  "userDecisions": [],
+  "failedApproaches": [
+    "Approach: CLI extraction tools for XAPK/APK → Result: Tools missing/incompatible → Lesson: Implemented necessary functionality directly in Compose/Kotlin."
+  ],
+  "blockers": null,
+  "modifiedFiles": [
+    "app/build.gradle.kts: Updated dependencies, version code to 2 and version name to 1.1-alpha.",
+    "app/src/main/AndroidManifest.xml: Configured permissions and app metadata.",
+    "app/src/main/kotlin/com/machm/cctv/CctvLiveActivity.kt: Activity entry point.",
+    "app/src/main/kotlin/com/machm/cctv/CctvLiveScreen.kt: Complete UI rewrite following Calm Kit interface study.",
+    "app/src/main/kotlin/com/machm/cctv/CctvTheme.kt: Color palette (Sage, Moss, Ivory) and typography.",
+    "app/src/main/kotlin/com/machm/cctv/CctvViewModel.kt: Logic for auth, RTSP, Drive upload, local cache, and Onvif discovery.",
+    "README.md: Project documentation and usage guide."
+  ],
+  "implicitRules": [
+    "Kotlin 1.9+, Jetpack Compose, Material3, Firebase SDK, Gradle build system."
+  ],
+  "nextSteps": [
+    "Generate production APK via Android Studio or Gradle.",
+    "Configure Firebase and Google Cloud Drive credentials in google-services.json.",
+    "Test RTSP stream with real hardware."
+  ],
+  "keywords": [
+    "cctv",
+    "android",
+    "firebase",
+    "rtsp",
+    "google-drive",
+    "calm-kit"
+  ]
+}

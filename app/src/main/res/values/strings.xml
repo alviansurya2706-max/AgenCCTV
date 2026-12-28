@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agen CCTV</string>
+    <string name="action_settings">Settings</string>
+    <string name="record">Start Recording</string>
+    <string name="stop">Stop Recording</string>
+    <string name="close">Disconnect</string>
+    <string name="flash_on">Flash On</string>
+    <string name="flash_off">Flash Off</string>
+    <string name="live_preview">Live Preview</string>
+    <string name="record_time">Recording time</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="add_camera">Add IP Camera</string>
+    <string name="camera_url">RTSP URL</string>
+    <string name="connect_to_camera">Connect to Camera</string>
+    <string name="recording_to_drive">Recording to Google Drive</string>
+    <string name="upload_success">Upload successful!</string>
+    <string name="upload_failed">Upload failed</string>
+    <string name="no_cameras">No cameras configured</string>
+    <string name="select_camera">Select Camera</string>
+</resources>

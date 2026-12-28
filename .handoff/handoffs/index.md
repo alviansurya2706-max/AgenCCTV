@@ -1,0 +1,1 @@
+2026-12-28T17:47:14.750Z | cctv, android, firebase, rtsp, google-drive, calm-kit | Build Agen CCTV Android application (v1.1-alpha) with RTSP/IP camera support, Google Firebase Auth (Google + Email/Pass) | 2026-12-28/handoff-2026-12-28T17-47-14-750Z.md

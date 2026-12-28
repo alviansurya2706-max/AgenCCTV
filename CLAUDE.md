@@ -166,3 +166,18 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Check the `gradle.properties` for project-specific configurations
 - Review `local.properties` for SDK paths
 - Consult Android Developer Documentation for platform-specific questions
+## Aturan Orkestrasi Tim (WAJIB)
+- Untuk setiap permintaan coding, fitur baru, debugging, refactoring, atau perubahan arsitektur, **selalu delegasikan terlebih dahulu** ke subagent `lead-developer` menggunakan tool `Task`.
+- Jangan langsung mengedit kode sendiri sebelum `lead-developer` selesai menganalisis, membuat rencana, dan mendelegasikan tugas ke subagent staff (`backend-dev`, `frontend-dev`, `qa-reviewer`) beserta skill yang relevan.
+- Pengecualian: pertanyaan singkat yang hanya membutuhkan penjelasan teks tanpa mengubah file kode boleh dijawab langsung.
+
+<!-- handoff:learnings:begin -->
+## Session Learnings (auto-updated by handoff)
+
+### Implicit Rules
+- Kotlin 1.9+, Jetpack Compose, Material3, Firebase SDK, Gradle build system.
+
+### Key Decisions
+- Decision: Use Calm Kit aesthetic for UI — Reason: Provides clean, calming, and modern neomorphic user experience. Decision: Add email verification and local caching — Reason: Ensures robust data security and offline-to-cloud resilience.
+
+<!-- handoff:learnings:end -->
