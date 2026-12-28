@@ -12,14 +12,14 @@ android {
         applicationId = "com.machm.cctv"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2  # Updated dari 1 ke 2
-        versionName = "1.1-alpha"  # Menambah versi dengan label alpha
+        versionCode = 2
+        versionName = "1.1-alpha"
 
-        manifestPlaceholders = [APP_NAME: "Agen CCTV"]
+        manifestPlaceholders["APP_NAME"] = "Agen CCTV"
     }
 
     buildFeatures {
-        compose true
+        compose = true
     }
 
     composeOptions {
@@ -27,20 +27,15 @@ android {
     }
 
     kotlinOptions {
-        kotlinCompilerVersion = "1.9.22"
-        kotlinOptions {
-            jvmTarget = "17"
+        jvmTarget = "17"
+    }
+
+    packaging {
+        resources {
+            excludes += "META-INF/*.kotlin_module"
+            excludes += "META-INF/*.kotlin_delimiter"
         }
     }
-
-    packagingOptions {
-        resources.excludes += "META-INF/*.kotlin_module"
-        resources.excludes += "META-INF/*.kotlin_delimiter"
-    }
-}
-
-androidComponents {
-    kotlin.toolchain = "1.9.22"
 }
 
 dependencies {
@@ -58,23 +53,23 @@ dependencies {
     implementation("androidx.compose.foundation:foundation:1.6.1")
     implementation("androidx.compose.foundation:foundation-layout:1.6.1")
 
-    // --- Firebase ---
-    implementation("com.google.firebase:firebase-auth-ktx:22.1.1")
-    implementation("com.google.firebase:firebase-auth:22.1.1")
+    // --- Firebase BoM (Bill of Materials) ---
+    // Import Firebase BoM untuk menyelaraskan versi library Firebase
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
 
-    // RTSP Library
+    // Library Firebase (tanpa menentukan nomor versi individual karena dikelola oleh BoM)
+    implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-auth-ktx")
+
+    // --- RTSP Library (Third-Party) ---
     implementation("com.github.pedro:irocks-rtsp-library:0.9.23")
 
-    // Google Drive API
+    // --- Google Drive API ---
     implementation("com.google.apis:google-api-services-drive:v3-rev20240115-1.25.0")
     implementation("com.google.http-client:google-http-client-gson:1.32.1")
 
-    // --- Tambahan Dependencies ---
-    // Coil untuk image caching/local cache
+    // --- Image Caching (Coil) ---
     implementation("io.coil-kt:coil-compose:2.4.0")
-
-    // Onvif library (jika butuh implementasi lengkap)
-    // implementation("org.onvif:onvif-client:7.18")
 
     // Coroutines and Flow
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
@@ -83,9 +78,6 @@ dependencies {
 
     // Kotlin stdlib
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22")
-
-    // Image loading (Coil)
-    implementation("io.coil-kt:coil-compose:2.4.0")
 
     // Testing
     testImplementation("junit:junit:4.13.2")
