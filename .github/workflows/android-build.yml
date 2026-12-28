@@ -32,9 +32,10 @@ jobs:
           echo "Warning: GOOGLE_SERVICES_JSON secret not found. Build might fail."
         fi
 
-    - name: Grant Execute Permission for Gradlew
-      run: chmod +x gradlew
-      continue-on-error: true # In case gradlew is not yet committed
+    - name: Setup Gradle Wrapper
+      run: |
+        gradle wrapper --gradle-version 8.4
+        chmod +x gradlew
 
     - name: Build Debug APK
       run: ./gradlew assembleDebug
