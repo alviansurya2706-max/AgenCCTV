@@ -1,27 +1,26 @@
 package com.machm.cctv
 
-import androidx.compose.foundation.*
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.weight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.ImageVector
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.firebase.auth.FirebaseAuth
 
 // ==== Calm Kit Reusable Components ====
 
@@ -36,13 +35,12 @@ fun CalmPillButton(
     Button(
         onClick = onClick,
         modifier = modifier.height(56.dp),
-        shape = RoundedCornerShape(28.dp), // Full pill
-        colors = ButtonDefaults.buttonColors(
-            containerColor = if (isPrimary) Sage else Color.White,
-            contentColor = if (isPrimary) Color.White else Sage
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp), // Full pill
+        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+            containerColor = if (isPrimary) androidx.compose.ui.graphics.Color(0xFF6B7F6E) else androidx.compose.ui.Color(0xFFFFFFFF),
+            contentColor = if (isPrimary) androidx.compose.ui.Color(0xFFFFFFFF) else androidx.compose.ui.graphics.Color(0xFF6B7F6E)
         ),
-        border = if (!isPrimary) BorderStroke(1.dp, Mist) else null,
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+        elevation = androidx.compose.material3.ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(text = text, style = MaterialTheme.typography.labelLarge)
@@ -59,11 +57,11 @@ fun CalmCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
+    androidx.compose.material3.Card(
         modifier = modifier,
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+        colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = androidx.compose.ui.Color(0xFFFFF2EE)),
+        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = 2.dp),
         content = content
     )
 }
@@ -74,29 +72,29 @@ fun CalmSegmentedTab(
     selectedOption: String,
     onOptionSelected: (String) -> Unit
 ) {
-    Surface(
+    androidx.compose.material3.Surface(
         modifier = Modifier
             .fillMaxWidth()
             .height(56.dp),
-        shape = RoundedCornerShape(28.dp),
-        color = Color(0xFFF0EFEA) // Slightly darker Ivory
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+        color = androidx.compose.ui.Color(0xFFF0EFEA) // Slightly darker Ivory
     ) {
-        Row(modifier = Modifier.padding(4.dp)) {
+        androidx.compose.foundation.layout.Row(modifier = Modifier.padding(4.dp)) {
             options.forEach { option ->
                 val isSelected = option == selectedOption
-                Surface(
+                androidx.compose.material3.Surface(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
                         .clickable { onOptionSelected(option) },
-                    shape = RoundedCornerShape(24.dp),
-                    color = if (isSelected) Sage else Color.Transparent
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+                    color = if (isSelected) androidx.compose.ui.Color(0xFF6B7F6E) else androidx.compose.ui.Color.Transparent
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Text(
+                    androidx.compose.foundation.layout.Box(contentAlignment = Alignment.Center) {
+                        androidx.compose.material3.Text(
                             text = option,
                             style = MaterialTheme.typography.labelLarge,
-                            color = if (isSelected) Color.White else CalmInk
+                            color = if (isSelected) androidx.compose.ui.Color(0xFFFFFFFF) else androidx.compose.ui.graphics.Color(0xFF748678)
                         )
                     }
                 }
@@ -110,43 +108,43 @@ fun CalmBottomNav(
     selectedItem: Int,
     onItemSelected: (Int) -> Unit
 ) {
-    Surface(
+    androidx.compose.material3.Surface(
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
-        shape = RoundedCornerShape(32.dp),
-        color = Color.White,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(32.dp),
+        color = androidx.compose.ui.Color.White,
         shadowElevation = 8.dp
     ) {
-        Row(
+        androidx.compose.foundation.layout.Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 8.dp),
-            horizontalArrangement = Arrangement.SpaceAround,
+            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
         ) {
             val items = listOf(
-                Icons.Outlined.Home to "Home",
-                Icons.Outlined.Search to "Search",
-                Icons.Outlined.FavoriteBorder to "Favorites",
-                Icons.Outlined.Settings to "Settings"
+                androidx.compose.material.icons.Icons.Outlined.Home to "Home",
+                androidx.compose.material.icons.Icons.Outlined.Search to "Search",
+                androidx.compose.material.icons.Icons.Outlined.FavoriteBorder to "Favorites",
+                androidx.compose.material.icons.Icons.Outlined.Settings to "Settings"
             )
             items.forEachIndexed { index, (icon, label) ->
                 val isSelected = selectedItem == index
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                androidx.compose.foundation.layout.Column(
+                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
                     modifier = Modifier.clickable { onItemSelected(index) }
                 ) {
-                    Icon(
+                    androidx.compose.material3.Icon(
                         icon,
                         contentDescription = label,
-                        tint = if (isSelected) Sage else Color.Gray,
+                        tint = if (isSelected) androidx.compose.ui.graphics.Color(0xFF6B7F6E) else androidx.compose.ui.Color.Gray,
                         modifier = Modifier.size(24.dp)
                     )
-                    Text(
+                    androidx.compose.material3.Text(
                         label,
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isSelected) Sage else Color.Gray
+                        color = if (isSelected) androidx.compose.ui.graphics.Color(0xFF6B7F6E) else androidx.compose.ui.Color.Gray
                     )
                 }
             }
@@ -167,79 +165,79 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
     var selectedTab by remember { mutableStateOf("Home") }
     var bottomNavIndex by remember { mutableStateOf(0) }
 
-    Scaffold(
+    androidx.compose.material3.Scaffold(
         bottomBar = { CalmBottomNav(bottomNavIndex) { bottomNavIndex = it } },
-        containerColor = Ivory
+        containerColor = androidx.compose.ui.Color(0xFFF4F2EE) // Ivory
     ) { padding ->
-        Column(
+        androidx.compose.foundation.layout.Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .padding(horizontal = 24.dp)
                 .verticalScroll(rememberScrollState())
         ) {
-            Spacer(Modifier.height(32.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(32.dp))
 
             // App Title
-            Text(
+            androidx.compose.material3.Text(
                 text = "CALM / CCTV",
                 style = MaterialTheme.typography.headlineLarge,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
 
-            Text(
+            androidx.compose.material3.Text(
                 text = "AGEN CCTV ALPHA 1.1",
                 style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.fillMaxWidth(),
-                textAlign = TextAlign.Center,
-                color = Sand
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                color = androidx.compose.ui.Color(0xFFC9BDAF) // Sand
             )
 
-            Spacer(Modifier.height(40.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(40.dp))
 
             // Profile Card (Ref #06)
             CalmCard(modifier = Modifier.fillMaxWidth()) {
-                Row(
+                androidx.compose.foundation.layout.Row(
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
+                    androidx.compose.foundation.layout.Box(
                         modifier = Modifier
                             .size(64.dp)
-                            .clip(CircleShape)
-                            .background(Sand),
+                            .clip(androidx.compose.foundation.shape.CircleShape)
+                            .background(androidx.compose.ui.Color(0xFFC9BDAF)), // Sand
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            viewModel.getUserInitials(),
-                            color = Color.White,
+                        androidx.compose.material3.Text(
+                            text = userAccount?.getUserInitials(),
+                            color = androidx.compose.ui.Color.White,
                             style = MaterialTheme.typography.titleLarge
                         )
                     }
-                    Spacer(Modifier.width(16.dp))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
+                    androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
+                    androidx.compose.foundation.layout.Column(modifier = Modifier.weight(1f)) {
+                        androidx.compose.material3.Text(
                             text = userAccount?.displayName ?: "Guest User",
                             style = MaterialTheme.typography.titleMedium
                         )
-                        Text(
+                        androidx.compose.material3.Text(
                             text = userAccount?.email ?: "Not signed in",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color.Gray
+                            color = androidx.compose.ui.Color.Gray
                         )
                     }
-                    IconButton(onClick = { if (userAccount?.isSignedIn == true) viewModel.signOut() else viewModel.signInWithGoogle() }) {
-                        Icon(
-                            if (userAccount?.isSignedIn == true) Icons.Default.Logout else Icons.Default.Login,
+                    androidx.compose.material3.IconButton(onClick = { if (userAccount?.isSignedIn == true) viewModel.signOut() else viewModel.signInWithGoogle() }) {
+                        androidx.compose.material3.Icon(
+                            if (userAccount?.isSignedIn == true) androidx.compose.material.icons.Icons.Default.Logout else androidx.compose.material.icons.Icons.Default.Login,
                             contentDescription = null,
-                            tint = Sage
+                            tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E) // Sage
                         )
                     }
                 }
             }
 
-            Spacer(Modifier.height(24.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
 
             // Segmented Tabs (Ref #09)
             CalmSegmentedTab(
@@ -248,75 +246,75 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                 onOptionSelected = { selectedTab = it }
             )
 
-            Spacer(Modifier.height(24.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
 
             // Live Stream Area (Neomorphic look)
             CalmCard(modifier = Modifier.fillMaxWidth().height(220.dp)) {
-                Box(
-                    modifier = Modifier.fillMaxSize().background(Mist),
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier.fillMaxSize().background(androidx.compose.ui.Color(0xFFD9E1D9)), // Mist
                     contentAlignment = Alignment.Center
                 ) {
                     if (selectedCamera != null && viewModel.isConnected.collectAsState().value) {
-                        Text("Live Stream: ${selectedCamera?.name}", style = MaterialTheme.typography.titleMedium)
+                        androidx.compose.material3.Text("Live Stream: ${selectedCamera?.name}", style = MaterialTheme.typography.titleMedium)
                     } else {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(Icons.Outlined.VideocamOff, null, Modifier.size(48.dp), tint = Sage)
-                            Text("No Active Stream", style = MaterialTheme.typography.bodyMedium)
+                        androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.VideocamOff, null, Modifier.size(48.dp), tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
+                            androidx.compose.material3.Text("No Active Stream", style = MaterialTheme.typography.bodyMedium)
                         }
                     }
                 }
             }
 
-            Spacer(Modifier.height(24.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(24.dp))
 
             // Progress Bar Example (Ref #07) - Cloud Sync
-            Text("Cloud Sync Status", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(bottom = 8.dp))
+            androidx.compose.material3.Text("Cloud Sync Status", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(bottom = 8.dp))
             CalmCard(modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-                Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(
+                androidx.compose.foundation.layout.Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.layout.Box(
                         modifier = Modifier
                             .height(12.dp)
                             .weight(1f)
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(Color(0xFFE5E5E0))
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(6.dp))
+                            .background(androidx.compose.ui.Color(0xFFE5E5E0))
                     ) {
-                        Box(
+                        androidx.compose.foundation.layout.Box(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(0.72f) // 72% from image
-                                .background(Sage)
+                                .background(androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
                         )
                     }
-                    Spacer(Modifier.width(16.dp))
-                    Text("72%", style = MaterialTheme.typography.labelSmall)
+                    androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
+                    androidx.compose.material3.Text("72%", style = MaterialTheme.typography.labelSmall)
                 }
             }
 
             // Camera List
-            Text("My Cameras", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 16.dp))
+            androidx.compose.material3.Text("My Cameras", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(bottom = 16.dp))
 
             if (userCameras.isEmpty()) {
                 CalmCard(modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-                    Text(
+                    androidx.compose.material3.Text(
                         "No cameras added yet.",
                         modifier = Modifier.padding(24.dp).fillMaxWidth(),
-                        textAlign = TextAlign.Center,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color.Gray
+                        color = androidx.compose.ui.Color.Gray
                     )
                 }
             } else {
                 userCameras.forEach { camera ->
                     CalmCard(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-                        Row(
+                        androidx.compose.foundation.layout.Row(
                             modifier = Modifier.padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(Icons.Outlined.CameraAlt, null, tint = Sage)
-                            Spacer(Modifier.width(16.dp))
-                            Text(camera.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                            IconButton(onClick = { viewModel.connectCamera(IpCamera(camera.id, camera.name, camera.rtspUrl)) }) {
-                                Icon(Icons.Outlined.PlayCircle, null, tint = Sage)
+                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.CameraAlt, null, tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
+                            androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
+                            androidx.compose.material3.Text(camera.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                            androidx.compose.material3.IconButton(onClick = { viewModel.connectCamera(androidx.compose.runtime.cctv.IpCamera(camera.id, camera.name, camera.rtspUrl)) }) {
+                                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.PlayCircle, null, tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
                             }
                         }
                     }
@@ -324,12 +322,12 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
             }
 
             // Actions (Ref #03)
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            androidx.compose.foundation.layout.Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(16.dp)) {
                 CalmPillButton(
                     text = "Start Scan",
                     onClick = { viewModel.startOnvifDiscovery() },
                     modifier = Modifier.weight(1f),
-                    icon = Icons.Default.ArrowForward
+                    icon = androidx.compose.material3.Icons.Default.ArrowForward
                 )
                 CalmPillButton(
                     text = "Settings",
@@ -339,7 +337,7 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                 )
             }
 
-            Spacer(Modifier.height(32.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.height(32.dp))
         }
     }
 }
