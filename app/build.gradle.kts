@@ -27,11 +27,6 @@ android {
         kotlinCompilerExtensionVersion = "1.5.4"
     }
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-
     kotlinOptions {
         // Use JVM 17 target for compatibility with Android Gradle Plugin version
         jvmTarget = "17"
