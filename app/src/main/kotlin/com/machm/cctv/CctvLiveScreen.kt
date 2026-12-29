@@ -20,7 +20,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.google.firebase.auth.FirebaseAuth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 
 // ==== Calm Kit Reusable Components ====
 
@@ -35,7 +36,7 @@ fun CalmPillButton(
     Button(
         onClick = onClick,
         modifier = modifier.height(56.dp),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp), // Full pill
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
         colors = androidx.compose.material3.ButtonDefaults.buttonColors(
             containerColor = if (isPrimary) androidx.compose.ui.graphics.Color(0xFF6B7F6E) else androidx.compose.ui.Color(0xFFFFFFFF),
             contentColor = if (isPrimary) androidx.compose.ui.Color(0xFFFFFFFF) else androidx.compose.ui.graphics.Color(0xFF6B7F6E)
@@ -55,7 +56,7 @@ fun CalmPillButton(
 @Composable
 fun CalmCard(
     modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     androidx.compose.material3.Card(
         modifier = modifier,
@@ -77,7 +78,7 @@ fun CalmSegmentedTab(
             .fillMaxWidth()
             .height(56.dp),
         shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
-        color = androidx.compose.ui.Color(0xFFF0EFEA) // Slightly darker Ivory
+        color = androidx.compose.ui.Color(0xFFF0EFEA)
     ) {
         androidx.compose.foundation.layout.Row(modifier = Modifier.padding(4.dp)) {
             options.forEach { option ->
@@ -124,10 +125,10 @@ fun CalmBottomNav(
             verticalAlignment = Alignment.CenterVertically
         ) {
             val items = listOf(
-                androidx.compose.material.icons.Icons.Outlined.Home to "Home",
-                androidx.compose.material.icons.Icons.Outlined.Search to "Search",
-                androidx.compose.material.icons.Icons.Outlined.FavoriteBorder to "Favorites",
-                androidx.compose.material.icons.Icons.Outlined.Settings to "Settings"
+                Icons.Outlined.Home to "Home",
+                Icons.Outlined.Search to "Search",
+                Icons.Outlined.FavoriteBorder to "Favorites",
+                Icons.Outlined.Settings to "Settings"
             )
             items.forEachIndexed { index, (icon, label) ->
                 val isSelected = selectedItem == index
@@ -167,7 +168,7 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
 
     androidx.compose.material3.Scaffold(
         bottomBar = { CalmBottomNav(bottomNavIndex) { bottomNavIndex = it } },
-        containerColor = androidx.compose.ui.Color(0xFFF4F2EE) // Ivory
+        containerColor = androidx.compose.ui.Color(0xFFF4F2EE)
     ) { padding ->
         androidx.compose.foundation.layout.Column(
             modifier = Modifier
@@ -191,7 +192,7 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                 style = MaterialTheme.typography.labelSmall,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                color = androidx.compose.ui.Color(0xFFC9BDAF) // Sand
+                color = androidx.compose.ui.Color(0xFFC9BDAF)
             )
 
             androidx.compose.foundation.layout.Spacer(Modifier.height(40.dp))
@@ -206,8 +207,7 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                         modifier = Modifier
                             .size(64.dp)
                             .clip(androidx.compose.foundation.shape.CircleShape)
-                            .background(androidx.compose.ui.Color(0xFFC9BDAF)), // Sand
-                        contentAlignment = Alignment.Center
+                            .background(androidx.compose.ui.Color(0xFFC9BDAF))
                     ) {
                         androidx.compose.material3.Text(
                             text = userAccount?.getUserInitials(),
@@ -229,9 +229,9 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                     }
                     androidx.compose.material3.IconButton(onClick = { if (userAccount?.isSignedIn == true) viewModel.signOut() else viewModel.signInWithGoogle() }) {
                         androidx.compose.material3.Icon(
-                            if (userAccount?.isSignedIn == true) androidx.compose.material.icons.Icons.Default.Logout else androidx.compose.material.icons.Icons.Default.Login,
+                            if (userAccount?.isSignedIn == true) Icons.Default.Logout else Icons.Default.Login,
                             contentDescription = null,
-                            tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E) // Sage
+                            tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)
                         )
                     }
                 }
@@ -251,14 +251,14 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
             // Live Stream Area (Neomorphic look)
             CalmCard(modifier = Modifier.fillMaxWidth().height(220.dp)) {
                 androidx.compose.foundation.layout.Box(
-                    modifier = Modifier.fillMaxSize().background(androidx.compose.ui.Color(0xFFD9E1D9)), // Mist
+                    modifier = Modifier.fillMaxSize().background(androidx.compose.ui.Color(0xFFD9E1D9)),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (selectedCamera != null && viewModel.isConnected.collectAsState().value) {
+                    if (selectedCamera != null) {
                         androidx.compose.material3.Text("Live Stream: ${selectedCamera?.name}", style = MaterialTheme.typography.titleMedium)
                     } else {
                         androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.VideocamOff, null, Modifier.size(48.dp), tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
+                            androidx.compose.material3.Icon(Icons.Outlined.VideocamOff, null, Modifier.size(48.dp), tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E))
                             androidx.compose.material3.Text("No Active Stream", style = MaterialTheme.typography.bodyMedium)
                         }
                     }
@@ -281,10 +281,9 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                         androidx.compose.foundation.layout.Box(
                             modifier = Modifier
                                 .fillMaxHeight()
-                                .fillMaxWidth(0.72f) // 72% from image
-                                .background(androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
-                        )
-                    }
+                                .fillMaxWidth(0.72f)
+                                .background(androidx.compose.ui.graphics.Color(0xFF6B7F6E))
+                    )
                     androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
                     androidx.compose.material3.Text("72%", style = MaterialTheme.typography.labelSmall)
                 }
@@ -310,11 +309,11 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                             modifier = Modifier.padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.CameraAlt, null, tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
+                            androidx.compose.material3.Icon(Icons.Outlined.CameraAlt, null, tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E))
                             androidx.compose.foundation.layout.Spacer(Modifier.width(16.dp))
                             androidx.compose.material3.Text(camera.name, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                             androidx.compose.material3.IconButton(onClick = { viewModel.connectCamera(androidx.compose.runtime.cctv.IpCamera(camera.id, camera.name, camera.rtspUrl)) }) {
-                                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Outlined.PlayCircle, null, tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E)) // Sage
+                                androidx.compose.material3.Icon(Icons.Outlined.PlayCircle, null, tint = androidx.compose.ui.graphics.Color(0xFF6B7F6E))
                             }
                         }
                     }
@@ -327,7 +326,7 @@ fun CctvLiveScreen(viewModel: CctvViewModel = viewModel()) {
                     text = "Start Scan",
                     onClick = { viewModel.startOnvifDiscovery() },
                     modifier = Modifier.weight(1f),
-                    icon = androidx.compose.material3.Icons.Default.ArrowForward
+                    icon = Icons.Default.ArrowForward
                 )
                 CalmPillButton(
                     text = "Settings",
