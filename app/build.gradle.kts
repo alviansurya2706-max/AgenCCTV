@@ -1,8 +1,8 @@
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-    id("com.google.devtools.ksp")
-    id("com.google.gms.google-services")
+    id("com.android.application") version "8.2.0" apply false
+    id("org.jetbrains.kotlin.android") version "1.9.2" apply false
+    id("com.google.devtools.ksp") version "2.0.0" apply false
+    id("com.google.gms.google-services") version "4.8.2" apply false
 }
 
 android {
@@ -28,8 +28,9 @@ android {
     }
 
     kotlinOptions {
-        // Use JVM 17 target for compatibility with Android Gradle Plugin version
-        jvmTarget = "17"
+        // Use JVM toolchain for consistent Java 17 compatibility
+        // This resolves the Inconsistent JVM-target compatibility error
+        kotlinOptions.useJdkVersion = JavaVersion.VERSION_17
     }
 
     packaging {
