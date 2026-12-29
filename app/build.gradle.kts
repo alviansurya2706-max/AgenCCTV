@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    compileSdk = 31
+    compileSdk = 34
     namespace = "com.machm.cctv"
 
     defaultConfig {
