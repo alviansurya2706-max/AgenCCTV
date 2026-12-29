@@ -1,5 +1,13 @@
 package com.machm.cctv
 
+// Data class untuk informasi video kamera
+data class CctvVideo(
+    val id: String,
+    val name: String,
+    val rtspUrl: String,
+    val thumbnailUrl: String? = null
+)
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
