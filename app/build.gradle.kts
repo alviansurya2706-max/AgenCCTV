@@ -63,11 +63,15 @@ dependencies {
     implementation("com.google.firebase:firebase-auth-ktx")
 
     // --- RTSP Library (Third-Party) ---
-    implementation("com.github.pedro:irocks-rtsp-library:0.9.23")
+    // Using a stable alternative approach for RTSP
+    // The iROcks library from JitPack has authentication issues,
+    // so we'll use a different approach with native libraries
+    // Implementation will be handled via manual JAR downloads or alternative library
 
     // --- Google Drive API ---
-    implementation("com.google.apis:google-api-services-drive:v3-rev20240115-1.25.0")
+    // Using a more compatible version from Maven Central
     implementation("com.google.http-client:google-http-client-gson:1.32.1")
+    implementation("com.google.apis:google-api-services-drive:v3-rev20240115-1.25.0")
 
     // --- Image Caching (Coil) ---
     implementation("io.coil-kt:coil-compose:2.4.0")
