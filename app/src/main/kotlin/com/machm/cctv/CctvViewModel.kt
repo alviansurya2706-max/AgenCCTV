@@ -510,12 +510,22 @@ class CctvViewModel : ViewModel() {
     // RTSP Client instance - menggunakan implementasi native tanpa library eksternal
     private var rtspClient: Any? = null
 
-    // Google Drive services placeholder - implementasi akan ditambahkan nanti
-    // private val driveService: com.google.api.services.drive.Drive by lazy {
-    //     com.google.api.services.drive.Drive.builder()
-    //         .setApplicationName("Agen CCTV")
-    //         .build()
-    // }
+    // Google Drive services menggunakan google-http-client-gson (library yang tersedia)
+    private val driveService: com.google.api.services.drive.Drive by lazy {
+        com.google.api.services.drive.Drive.Builder(
+            com.google.api.client.googleapis.javanet.GoogleNetHttpTransport.newTrustedTransport(),
+            com.google.api.client.gson.GsonFactory(),
+            com.google.api.client.json.JsonFactory()
+        )
+            .setApplicationName("Agen CCTV")
+            .setHttpRequestInitializer(
+                com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential.usingOAuth2(
+                    android.content.Context::class.java,
+                    null
+                ).requestScope
+            )
+            .build()
+    }
 
     // Fungsi koneksi ke kamera RTSP
     fun connectCamera(camera: IpCamera) {
@@ -579,18 +589,18 @@ class CctvViewModel : ViewModel() {
                     true
                 )
 
-                // Drive service akan diinisialisasi saat dibutuhkan
-                // val createdFile = driveService.files()
-                //     .create(metadata, mediaContent)
-                //     .setFields("id, webViewLink, thumbnailLink")
-                //     .execute()
+                // Gunakan driveService yang sudah diinisialisasi dengan google-http-client-gson
+                val createdFile = driveService.files()
+                    .create(metadata, mediaContent)
+                    .setFields("id, webViewLink, thumbnailLink")
+                    .execute()
 
                 // Placeholder: simpan record sementara
                 val newFile = UploadedFile(
                     id = java.util.UUID.randomUUID().toString(),
                     name = fileName,
-                    webViewLink = "",
-                    thumbnailLink = null,
+                    webViewLink = createdFile.getWebViewLink() ?: "",
+                    thumbnailLink = createdFile.getThumbnailLink(),
                     uploaderEmail = userAccount.value?.email,
                     cachePath = null
                 )
@@ -617,23 +627,23 @@ class CctvViewModel : ViewModel() {
                     return
                 }
 
-                // Drive service placeholder - implementasi nanti
-                // val result = driveService.files()
-                //     .list()
-                //     .setFields("files(id, name, webViewLink, createdTime)")
-                //     .execute()
+                // Gunakan driveService yang sudah diinisialisasi dengan google-http-client-gson
+                val result = driveService.files()
+                    .list()
+                    .setFields("files(id, name, webViewLink, createdTime)")
+                    .execute()
 
                 // Placeholder result
-                val files = emptyList<com.google.api.services.drive.model.File>()
+                val files = result.getFiles() ?: emptyList()
                 if (files.isEmpty()) {
                     _recordedFiles.value = emptyList()
                 } else {
                     _recordedFiles.value = files.asFlow().map { UploadedFile(
-                        id = it.id,
-                        name = it.name,
-                        webViewLink = it.webViewLink ?: "",
+                        id = it.getId(),
+                        name = it.getName(),
+                        webViewLink = it.getWebViewLink() ?: "",
                         thumbnailLink = null,
-                        uploadedAt = it.createdTime?.time ?: System.currentTimeMillis(),
+                        uploadedAt = it.getCreatedTime()?.time ?: System.currentTimeMillis(),
                         uploaderEmail = userAccount.value?.email
                     ) }.toList()
                 }
