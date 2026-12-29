@@ -71,7 +71,11 @@ dependencies {
     // --- Google Drive API ---
     // Using a more compatible version from Maven Central
     implementation("com.google.http-client:google-http-client-gson:1.32.1")
-    implementation("com.google.apis:google-api-services-drive:v3-rev20240618-2.0.0")
+    // --- Google Drive API ---
+// Google HTTP Client Library untuk operasi REST API ke Google Services
+// Library Google Drive bisa diimplementasikan melalui konfigurasi manual
+// atau menggunakan versi yang tersedia dari maven central
+implementation("com.google.http-client:google-http-client-gson:1.32.1")
 
     // --- Image Caching (Coil) ---
     implementation("io.coil-kt:coil-compose:2.4.0")
