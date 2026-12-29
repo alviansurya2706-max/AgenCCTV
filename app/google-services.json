@@ -1,15 +1,29 @@
 {
   "project_info": {
-    "project_number": "YOUR_PROJECT_NUMBER",
-    "project_id": "YOUR_PROJECT_ID",
-    "storage_bucket": "YOUR_BUCKET"
+    "project_number": "895582073965",
+    "project_id": "agen-cctv",
+    "storage_bucket": "agen-cctv.firebasestorage.app"
   },
-  "auth": {
-    "oauth_client": [
-      {
-        "client_id": "YOUR_CLIENT_ID",
-        "client_type": 3
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895582073965:android:853ab4b82b77ed7ebf3b64",
+        "android_client_info": {
+          "package_name": "com.machm.cctv"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA56uE5gcSuheTyF0j356NU_dzO6i4fYco"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
       }
-    ]
-  }
+    }
+  ],
+  "configuration_version": "1"
 }
