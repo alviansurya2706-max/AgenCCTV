@@ -28,9 +28,8 @@ android {
     }
 
     kotlinOptions {
-        // Use JVM toolchain for consistent Java 17 compatibility
-        // This resolves the Inconsistent JVM-target compatibility error
-        jvmToolchain = "17"
+        // Use JVM 17 target for compatibility with Android Gradle Plugin version
+        jvmTarget = "17"
     }
 
     packaging {
