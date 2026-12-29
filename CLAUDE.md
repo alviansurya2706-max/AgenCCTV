@@ -181,3 +181,8 @@ Co-Authored-By: Claude Code <noreply@anthropic.com>
 - Decision: Use Calm Kit aesthetic for UI — Reason: Provides clean, calming, and modern neomorphic user experience. Decision: Add email verification and local caching — Reason: Ensures robust data security and offline-to-cloud resilience.
 
 <!-- handoff:learnings:end -->
+
+## Aturan Orkestrasi Tim (WAJIB)
+- Untuk setiap permintaan coding, fitur baru, debugging, refactoring, atau perubahan arsitektur, **selalu delegasikan terlebih dahulu** ke subagent `lead-developer` menggunakan tool `Task`.
+- Jangan langsung mengedit kode sendiri sebelum `lead-developer` selesai menganalisis, membuat rencana, dan mendelegasikan tugas ke subagent staff (`backend-dev`, `frontend-dev`, `qa-reviewer`) beserta skill yang relevan.
+- Pengecualian: pertanyaan singkat yang hanya membutuhkan penjelasan teks tanpa mengubah file kode boleh dijawab langsung.

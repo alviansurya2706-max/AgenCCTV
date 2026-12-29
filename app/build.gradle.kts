@@ -1,20 +1,20 @@
 plugins {
-    id("com.android.application") version "8.2.0" apply false
-    id("org.jetbrains.kotlin.android") version "1.9.2" apply false
-    id("com.google.devtools.ksp") version "2.0.0" apply false
-    id("com.google.gms.google-services") version "4.8.2" apply false
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("com.google.devtools.ksp")
+    id("com.google.gms.google-services")
 }
 
 android {
-    compileSdk = 36
+    compileSdk = 31
     namespace = "com.machm.cctv"
 
     defaultConfig {
         applicationId = "com.machm.cctv"
         minSdk = 24
-        targetSdk = 36
-        versionCode = 2
-        versionName = "1.1-alpha"
+        targetSdk = 31
+        versionCode = 1
+        versionName = "1.0"
 
         manifestPlaceholders["APP_NAME"] = "Agen CCTV"
     }
@@ -24,13 +24,16 @@ android {
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.4"
+        kotlinCompilerExtensionVersion = "1.4.8"
     }
 
     kotlinOptions {
-        // Use JVM toolchain for consistent Java 17 compatibility
-        // This resolves the Inconsistent JVM-target compatibility error
-        kotlinOptions.useJdkVersion = JavaVersion.VERSION_17
+        jvmTarget = "1.8"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
     }
 
     packaging {
@@ -56,34 +59,13 @@ dependencies {
     implementation("androidx.compose.foundation:foundation:1.6.1")
     implementation("androidx.compose.foundation:foundation-layout:1.6.1")
 
-    // --- Firebase BoM (Bill of Materials) ---
-    // Import Firebase BoM untuk menyelaraskan versi library Firebase
-    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
-
-    // Library Firebase (tanpa menentukan nomor versi individual karena dikelola oleh BoM)
-    implementation("com.google.firebase:firebase-analytics")
-    implementation("com.google.firebase:firebase-auth-ktx")
-
-    // --- RTSP Library (Third-Party) ---
-    // Using a stable alternative approach for RTSP
-    // The iROcks library from JitPack has authentication issues,
-    // so we'll use a different approach with native libraries
-    // Implementation will be handled via manual JAR downloads or alternative library
-
-    // --- Google Drive API ---
-    // Google HTTP Client Library untuk operasi REST API ke Google Services
-    implementation("com.google.http-client:google-http-client-gson:1.32.1")
-
-    // --- Image Caching (Coil) ---
-    implementation("io.coil-kt:coil-compose:2.4.0")
+    // Kotlin stdlib
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22")
 
     // Coroutines and Flow
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.1")
-
-    // Kotlin stdlib
-    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22")
 
     // Testing
     testImplementation("junit:junit:4.13.2")
